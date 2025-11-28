@@ -1,34 +1,45 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*" %>
 <%@ page import="model.bean.Product" %>
+<%@ page import="model.bo.ProductBo" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sản phẩm - Thiệp và Hoa</title>
+    <title>Thế giới Hoa tươi - Thiệp và Hoa</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* --- 1. GLOBAL & BACKGROUND (Đồng bộ Theme) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
+            background: #993333; /* Màu đỏ mận chủ đạo */
+            min-height: 100vh;
+            color: #4a4a4a;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Lớp phủ Grain */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+            background-attachment: fixed;
         }
 
         .container {
-            max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* Header */
+        /* --- 2. HEADER --- */
         header {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
@@ -44,494 +55,448 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 0;
+            padding: 1rem 0;
         }
 
         .logo {
-            font-size: 2rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
 
         .nav-links a {
             text-decoration: none;
-            color: #333;
-            font-weight: 500;
+            color: #555;
+            font-weight: 600;
             transition: all 0.3s ease;
             position: relative;
-            padding: 8px 16px;
-            border-radius: 5px;
         }
 
-        .nav-links a:hover {
-            color: #ff6b6b;
-            transform: translateY(-2px);
+        .nav-links a:hover, .nav-links a.active { color: #ff6b6b; }
+
+        /* Gạch chân cho menu active */
+        .nav-links a.active::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53); border-radius: 2px;
         }
 
-        .nav-links a.active {
-            background: #4ecdc4;
-            color: white;
-        }
-
-        /* Promotional Banner */
+        /* --- 3. BANNER HOA --- */
         .promo-banner {
-            background: url('https://png.pngtree.com/thumb_back/fh260/background/20190223/ourmid/pngtree-propaganda-image_86931.jpg') center center/cover no-repeat;
-            padding: 40px 0;
-            margin-top: 80px;
+            /* Ảnh nền hoa tươi */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1490750967868-58cb75069ed6?q=80&w=2000&auto=format&fit=crop') center center/cover no-repeat;
+            padding: 70px 0;
+            margin-top: 70px;
             position: relative;
-            overflow: hidden;
-        }
-
-        .promo-banner::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 5px solid rgba(255,255,255,0.1);
         }
 
         .promo-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            position: relative;
+        }
+
+        .free-text {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', serif;
+        }
+
+        .promo-desc {
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- 4. LAYOUT --- */
+        .main-content {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            width: 1150px;
+            gap: 30px;
+            margin-top: 40px;
+            margin-bottom: 50px;
             position: relative;
             z-index: 1;
         }
 
-        .promo-left {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .envelope-stack {
-            position: relative;
-            width: 120px;
-            height: 80px;
-        }
-
-        .envelope {
-            position: absolute;
-            font-size: 2rem;
-            color: white;
-        }
-
-        .envelope:nth-child(1) { top: -10px; left: 0; }
-        .envelope:nth-child(2) { top: 0; left: 20px; }
-        .envelope:nth-child(3) { top: 10px; left: 40px; }
-
-        .laptop {
-            width: 80px;
-            height: 60px;
-            border: 2px solid white;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: 20px;
-        }
-
-        .promo-right {
-            text-align: right;
-        }
-
-        .free-text {
-            font-size: 4rem;
-            font-weight: bold;
-            color: white;
-            margin-bottom: 10px;
-        }
-
-        .ecards-flags {
-            display: flex;
-            gap: 5px;
-            justify-content: flex-end;
-        }
-
-        .flag {
-            background: white;
-            color: #ff6b9d;
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        /* Main Content */
-        .main-content {
-            display: flex;
-            gap: 30px;
-            margin-top: 30px;
-            margin-bottom: 50px;
-        }
-
-        /* Sidebar */
+        /* Sidebar Style */
         .sidebar {
-            width: 200px;
+            width: 250px;
             flex-shrink: 0;
-        }
-
-        .filter-box {
-            background: #2c3e50;
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
         .filter-box h3 {
-            margin-bottom: 12px;
-            font-size: 1rem;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .filter-list {
-            list-style: none;
-        }
-
-        .filter-list li {
-            margin-bottom: 6px;
-        }
+        .filter-list { list-style: none; }
+        .filter-list li { margin-bottom: 10px; }
 
         .filter-list a {
-            color: #333;
+            color: #555;
             text-decoration: none;
-            padding: 6px 10px;
+            padding: 12px 15px;
             display: block;
-            background: #ecf0f1;
-            border-radius: 4px;
+            background: #f8f9fa;
+            border-radius: 10px;
             transition: all 0.3s ease;
-            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid transparent;
         }
 
-        .filter-list a:hover,
-        .filter-list a.active {
-            background: #4ecdc4;
+        .filter-list a:hover, .filter-list a.active {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
             color: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            border-color: #ff6b6b;
         }
 
         /* Products Grid */
+        /* Products Grid - ĐÃ CHỈNH SỬA ĐỂ KHÔNG BỊ DỌC */
         .products-container {
-            flex: 1;
+            flex: 1; /* Chiếm toàn bộ không gian còn lại */
+            width: 100%; /* Bắt buộc mở rộng */
         }
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            /* Thay đổi quan trọng: Giảm minmax xuống 200px để dễ dàn hàng ngang hơn */
+            /* Hoặc dùng repeat(4, 1fr) nếu muốn cố định 4 cột */
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 25px;
+            width: 100%;
+        }
+
+        /* Responsive: Trên điện thoại mới cho về hàng dọc */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* Trên mobile cho nhỏ hơn nữa để được 2 cột */
+                gap: 15px;
+            }
+            .sidebar {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .main-content {
+                flex-direction: column; /* Sidebar lên trên, sản phẩm xuống dưới */
+            }
         }
 
         .product-item {
             background: white;
-            border-radius: 12px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-decoration: none;
+            color: inherit;
+            display: block;
         }
 
         .product-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
         }
 
         .product-image {
-            height: 350px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            height: 240px;
+            background: #fdfdfd;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
-            color: white;
             position: relative;
             overflow: hidden;
         }
 
+        .product-item:hover .product-image img { transform: scale(1.1); }
+
         .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
         }
 
-        .product-image i {
-            z-index: 1;
-        }
+        .product-image i { font-size: 3rem; color: #eee; }
 
-        .product-info {
-            padding: 15px;
-            text-align: center;
-        }
+        .product-info { padding: 20px; text-align: center; }
 
         .product-title {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 1.15rem;
+            font-weight: 700;
             margin-bottom: 8px;
             color: #333;
-            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .product-price {
-            font-weight: bold;
+            font-weight: 700;
             color: #ff6b6b;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
         }
 
-        /* Footer */
-        footer {
-            background: #2c3e50;
+        .btn-view {
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            background: #fff;
+            border: 1px solid #4ecdc4;
+            color: #4ecdc4;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .product-item:hover .btn-view {
+            background: linear-gradient(45deg, #4ecdc4, #556270);
             color: white;
-            padding: 50px 0 20px;
-            margin-top: 50px;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(78, 205, 196, 0.4);
+        }
+
+        /* --- 5. FOOTER --- */
+        footer {
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 60px 0 30px;
+            margin-top: auto;
         }
 
         .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
         }
+
+        .footer-section { flex: 1; min-width: 200px; }
 
         .footer-section h3 {
-            margin-bottom: 1rem;
-            color: #4ecdc4;
+            margin-bottom: 1.5rem;
+            color: #ff7675;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            position: relative;
         }
 
-        .footer-section ul {
-            list-style: none;
+        .footer-section h3::after {
+            content: ''; position: absolute; left: 0; bottom: -5px;
+            width: 30px; height: 2px; background: #ff7675;
         }
 
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section ul li a {
-            color: #bdc3c7;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section ul li a:hover {
-            color: #4ecdc4;
-        }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.8rem; }
+        .footer-section ul li a { color: #b2bec3; text-decoration: none; transition: 0.3s; }
+        .footer-section ul li a:hover { color: #ff7675; padding-left: 5px; }
 
         .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #34495e;
-            color: #bdc3c7;
+            margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #636e72;
+            color: #636e72; text-align: center;
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .promo-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .main-content {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100%;
-            }
-            
-            .products-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            }
+            .nav-links { display: none; }
+            .main-content { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .footer-content { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-            <%
+<%
     String email = (String) session.getAttribute("email");
     Object roleObj = session.getAttribute("role");
-    int role = (roleObj != null) ? (int) roleObj : 0; // Default to 0 (regular user) if not logged in
+    int role = (roleObj != null) ? (int) roleObj : 0;
 %>
-    <!-- Header -->
-    <header>
-        <nav class="container">
-            
-            <div class="logo">
-                <a href="homepage.jsp" style="text-decoration: none; color: inherit;">
-                    <i class="fas fa-gift"></i> Thiệp và Hoa
-                </a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="ProductServlet?action=card"><i class="fas fa-envelope"></i> Thiệp</a></li>
-                <li><a href="ProductServlet?action=flower" class="active"><i class="fas fa-seedling"></i> Hoa</a></li>
-                                <% if(email==null){ %>
-                    <li><a href="login.jsp"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a></li>
-                <% } else { %>
-                    <li><a href="LogoutServlet"><i class="fas fa-sign-out-alt"></i> Đăng xuất (<%= email %>)</a></li>
-                <% } %>
-                <li><a href="cart.jsp"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Promotional Banner -->
-    <section class="promo-banner">
-        <div class="container">
-            <div class="promo-content">
-                <div class="promo-left">
-                    <div class="free-text">Các bó hoa</div>
-
-                </div>
-                <div class="promo-right">
-                    <div class="ecards-flags">
-                        <div class="flag">F</div>
-                        <div class="flag">L</div>
-                        <div class="flag">O</div>
-                        <div class="flag">W</div>
-                        <div class="flag">E</div>
-                        <div class="flag">R</div>
-                        <div class="flag">S</div>
-                    </div>
-                </div>
-            </div>
+<header>
+    <nav class="container">
+        <div class="logo">
+            <a href="homepage.jsp" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-gift"></i> Thiệp và Hoa
+            </a>
         </div>
-    </section>
+        <ul class="nav-links">
+            <li><a href="ProductServlet?action=card"><i class="fas fa-envelope"></i> Thiệp</a></li>
+            <li><a href="ProductServlet?action=flower" class="active"><i class="fas fa-seedling"></i> Hoa</a></li>
 
-    <!-- Main Content -->
+            <% if(email==null){ %>
+            <li><a href="login.jsp"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a></li>
+            <% } else { %>
+            <li><a href="LogoutServlet"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+            <% } %>
+            <li><a href="cart.jsp"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="promo-banner">
     <div class="container">
-        <div class="main-content">
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <div class="filter-box">
-                    <h3>Chủ đề</h3>
-                </div>
-                <ul class="filter-list">
-                    <li><a href="#" class="active">Tất cả</a></li>
-                </ul>
+        <div class="promo-content">
+            <div class="free-text">
+                Thế Giới Hoa Tươi
             </div>
-
-            <%@ page import="model.bo.ProductBo"%>
-            <!-- Products Grid -->
-            <div class="products-container">
-                <div class="products-grid">
-                    <%
-                    ProductBo bo = new ProductBo();
-                        // Tạo danh sách sản phẩm mẫu
-                        List<Product> products = (List<Product>) request.getAttribute("products");
-                        
-                        // Thêm các sản phẩm thiệp
-
-
-                        // Hiển thị sản phẩm
-                        for(Product product : products) {
-                    %>
-                    <a href="ProductServlet?action=view&id=<%= product.getId() %>" style="text-decoration: none; color: inherit;">
-                    <div class="product-item">
-                        <div class="product-image">
-                            <% if(product.getImageUrl() != null && !product.getImageUrl().isEmpty()) { %>
-                                <img src="<%= product.getImageUrl() %>" alt="<%= product.getName() %>">
-                            <% } else { %>
-                                <% if(product.getType().equals("flower")) { %>
-                                    <i class="fas fa-seedling"></i>
-                                <% } else { %>
-                                    <i class="fas fa-envelope"></i>
-                                <% } %>
-                            <% } %>
-                        </div>
-                        <div class="product-info">
-                            <div class="product-title"><%= product.getName() %></div>
-                            <div class="product-price">
-                                <% if(product.getPrice().intValue() == 0) { %>
-                                    Miễn phí
-                                <% } else { %>
-                                    <%= product.getFormattedPrice() %>
-                                <% } %>
-                            </div>
-                        </div>
-                    </div>
-                    </a>
-                    <%
-                        }
-                    %>
-                </div>
+            <div class="promo-desc">
+                Tươi thắm - Rạng rỡ - Trao gửi yêu thương
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Thiệp và Hoa</h3>
-                    <p>Công nghệ Web Hè 2025.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Đường dẫn nhanh</h3>
-                    <ul>
-                        <li><a href="#ecards">E-Card Gallery</a></li>
-                        <li><a href="#flowers">Flower Catalog</a></li>
-                        <li><a href="#delivery">Delivery Info</a></li>
-                        <li><a href="#custom">Custom Orders</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Chăm sóc khách hàng</h3>
-                    <ul>
-                        <li><a href="#faq">FAQ</a></li>
-                        <li><a href="#support">Support</a></li>
-                        <li><a href="#returns">Returns</a></li>
-                        <li><a href="#tracking">Order Tracking</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Liên hệ với chúng tôi</h3>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    </ul>
-                </div>
+<div class="container">
+    <div class="main-content">
+        <div class="sidebar">
+            <div class="filter-box">
+                <h3><i class="fas fa-filter"></i> Phân Loại Hoa</h3>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Thiệp và Hoa | Đại học Bách khoa Đà Nẵng</p>
+            <ul class="filter-list">
+                <li><a href="#" class="active">Tất cả các loại hoa</a></li>
+                <li><a href="#">Hoa bó (Bouquet)</a></li>
+                <li><a href="#">Hoa giỏ/lẵng</a></li>
+                <li><a href="#">Hoa cưới</a></li>
+                <li><a href="#">Lan hồ điệp</a></li>
+            </ul>
+        </div>
+
+        <div class="products-container">
+            <div class="products-grid">
+                <%
+                    List<Product> products = (List<Product>) request.getAttribute("products");
+                    if(products == null) products = new ArrayList<>();
+
+                    if(products.isEmpty()) {
+                %>
+                <div style="grid-column: 1/-1; text-align: center; color: white; padding: 50px;">
+                    <h3>Chưa có sản phẩm hoa nào.</h3>
+                    <p style="opacity: 0.8">Vui lòng quay lại sau.</p>
+                </div>
+                <%
+                } else {
+                    for(Product product : products) {
+                        // Chỉ hiển thị nếu cần thiết (tuy nhiên logic lọc thường nằm ở Servlet)
+                        // Ở đây ta cứ hiển thị hết list được truyền qua
+                %>
+                <a href="ProductServlet?action=view&id=<%= product.getId() %>" class="product-item">
+                    <div class="product-image">
+                        <% if(product.getImageUrl() != null && !product.getImageUrl().isEmpty()) { %>
+                        <img src="<%= product.getImageUrl() %>" alt="<%= product.getName() %>">
+                        <% } else { %>
+                        <i class="fas fa-seedling"></i>
+                        <% } %>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title"><%= product.getName() %></div>
+                        <div class="product-price">
+                            <% if(product.getPrice().intValue() == 0) { %>
+                            Liên hệ
+                            <% } else { %>
+                            <%= String.format("%,.0f₫", product.getPrice()) %>
+                            <% } %>
+                        </div>
+                        <span class="btn-view">Mua ngay</span>
+                    </div>
+                </a>
+                <%      }
+                }
+                %>
             </div>
         </div>
-    </footer>
+    </div>
+</div>
 
-    <script>
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-            }
-        });
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Về Chúng Tôi</h3>
+                <p style="color: #b2bec3; font-size: 0.95rem; max-width: 250px;">
+                    Nơi cảm xúc thăng hoa qua từng cánh hoa và nét bút. Gửi trao yêu thương là sứ mệnh của chúng tôi.
+                </p>
+            </div>
 
-        // Filter functionality
-        document.querySelectorAll('.filter-list a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                // Remove active class from all links
-                document.querySelectorAll('.filter-list a').forEach(l => {
-                    l.classList.remove('active');
-                });
-                // Add active class to clicked link
-                this.classList.add('active');
-            });
+            <div class="footer-section">
+                <h3>Khám Phá</h3>
+                <ul>
+                    <li><a href="#">Bộ sưu tập Thiệp</a></li>
+                    <li><a href="#">Các loại Hoa</a></li>
+                    <li><a href="#">Quà tặng kèm</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Hỗ Trợ</h3>
+                <ul>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Theo dõi đơn hàng</a></li>
+                    <li><a href="#">Liên hệ tư vấn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Kết Nối</h3>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#" style="color:#b2bec3; font-size:1.5rem"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color:#b2bec3; font-size:1.5rem"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:#b2bec3; font-size:1.5rem"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Thiệp và Hoa | Thiết kế bởi Đại học Bách khoa Đà Nẵng</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.style.background = 'rgba(255, 255, 255, 0.98)';
+            header.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+        } else {
+            header.style.background = 'rgba(255, 255, 255, 0.95)';
+            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        }
+    });
+
+    // Filter functionality (Demo only)
+    document.querySelectorAll('.filter-list a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.filter-list a').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
         });
-    </script>
+    });
+</script>
 </body>
-</html> 
+</html>

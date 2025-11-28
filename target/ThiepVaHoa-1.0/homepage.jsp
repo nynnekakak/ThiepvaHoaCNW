@@ -2,11 +2,11 @@
 <%@ page import="java.util.*" %>
 <%@ page import="model.bean.Product" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thiệp và Hoa</title>
+    <title>Thiệp và Hoa - Gửi trao yêu thương</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
@@ -18,8 +18,11 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #4a4a4a;
+            background: #993333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* Giúp footer luôn nằm dưới cùng */
         }
 
         .container {
@@ -30,30 +33,34 @@
 
         /* Header */
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.1);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
             transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
         }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 0;
+            padding: 1rem 0;
         }
 
         .logo {
-            font-size: 2rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .nav-links {
@@ -64,15 +71,15 @@
 
         .nav-links a {
             text-decoration: none;
-            color: #333;
-            font-weight: 500;
+            color: #555;
+            font-weight: 600;
             transition: all 0.3s ease;
             position: relative;
+            font-size: 0.95rem;
         }
 
         .nav-links a:hover {
             color: #ff6b6b;
-            transform: translateY(-2px);
         }
 
         .nav-links a::after {
@@ -81,8 +88,9 @@
             bottom: -5px;
             left: 0;
             width: 0;
-            height: 2px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            border-radius: 2px;
             transition: width 0.3s ease;
         }
 
@@ -92,7 +100,7 @@
 
         /* Hero Section */
         .hero {
-            height: 60vh;
+            height: 70vh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -100,6 +108,8 @@
             color: white;
             position: relative;
             overflow: hidden;
+            margin-bottom: 2rem;
+            margin-top: 60px; /* Bù trừ cho header fixed */
         }
 
         .hero::before {
@@ -108,575 +118,493 @@
             top: 0; left: 0; right: 0; bottom: 0;
             width: 100%;
             height: 100%;
-            background: url('https://tse4.mm.bing.net/th/id/OIP.1DfC602RanVL_5uUtzZmqwHaEo?r=0&rs=1&pid=ImgDetMain&o=7&rm=3') center center/cover no-repeat;
-            filter: blur(3px);
+            background: url('https://images.unsplash.com/photo-1490750967868-58cb75069ed6?q=80&w=2000&auto=format&fit=crop') center center/cover no-repeat;
+            filter: brightness(0.6) contrast(1.1);
             z-index: 0;
-            opacity: 0.7;
-        }
-        .hero, .hero * {
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
         }
 
         .hero-content {
             z-index: 1;
             position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 3rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
         }
 
         .hero h1 {
-            font-size: 4rem;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
-            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Segoe UI', serif;
         }
 
         .hero p {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             margin-bottom: 2rem;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease 0.2s both;
+            font-weight: 300;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
+        /* Buttons */
         .cta-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 1.5rem;
             justify-content: center;
             flex-wrap: wrap;
-            animation: fadeInUp 1s ease 0.4s both;
         }
 
         .btn {
-            padding: 15px 30px;
+            padding: 12px 35px;
             border: none;
             border-radius: 50px;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.8rem;
             transition: all 0.3s ease;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn:hover::before {
-            left: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
         .btn-primary {
             background: linear-gradient(45deg, #ff6b6b, #ff8e53);
             color: white;
-            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
         }
 
         .btn-secondary {
-            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            background: linear-gradient(45deg, #4ecdc4, #556270);
             color: white;
-            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.4);
         }
-
-        .btn:hover {
+        .btn-secondary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
         }
 
         /* Features Section */
         .features {
-            padding: 5px 0;
-            background: white;
+            padding: 4rem 0;
+            background: transparent;
         }
 
         .section-title {
             text-align: center;
-            font-size: 3rem;
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: white;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            font-weight: 800;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 0;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
         }
 
         .feature-card {
-            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            background: #ffffff;
             padding: 2.5rem;
-            border-radius: 20px;
+            border-radius: 25px;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.05), transparent);
-            transform: rotate(45deg);
-            transition: all 0.5s ease;
-            opacity: 0;
-        }
-
-        .feature-card:hover::before {
-            opacity: 1;
-            transform: rotate(45deg) translate(50%, 50%);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.5);
         }
 
         .feature-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.15);
         }
 
         .feature-icon {
-            font-size: 4rem;
+            font-size: 3.5rem;
             margin-bottom: 1.5rem;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
             color: #333;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
         }
 
         /* Products Section */
         .products {
-            padding: 100px 0;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem 0 6rem 0;
+            background: #884949;
+            border-radius: 50px 50px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.03);
+            flex: 1; /* Đẩy footer xuống dưới */
         }
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
         }
 
         .product-card {
             background: white;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .product-card:hover::before {
-            opacity: 1;
         }
 
         .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
         }
 
         .product-image {
-            height: 250px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            color: white;
+            height: 280px;
+            background: #f8f9fa;
             position: relative;
             overflow: hidden;
         }
 
-        .product-image::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.1) 70%);
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image img {
+            transition: transform 0.5s ease;
         }
 
         .product-content {
-            padding: 2rem;
-            position: relative;
-            z-index: 1;
+            padding: 1.5rem;
+            text-align: center;
         }
 
         .product-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #444;
         }
 
         .product-card p {
-            color: #666;
-            margin-bottom: 1.5rem;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .product-price {
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-size: 1.4rem;
+            font-weight: 700;
             color: #ff6b6b;
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
+            font-family: monospace;
         }
 
-        /* Footer */
+        /* --- FOOTER ĐƯỢC CHỈNH SỬA THEO HÀNG NGANG --- */
         footer {
-            background: #2c3e50;
-            color: white;
-            padding: 50px 0 20px;
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 60px 0 30px;
+            margin-top: auto; /* Đảm bảo footer luôn ở đáy */
         }
 
         .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            /* Dùng Flexbox thay vì Grid để dễ dàn hàng ngang */
+            display: flex;
+            justify-content: space-between; /* Căn đều khoảng cách giữa các cột */
+            align-items: flex-start; /* Căn đầu trên */
+            flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+            gap: 30px; /* Khoảng cách giữa các cột */
+        }
+
+        .footer-section {
+            flex: 1; /* Mỗi cột chiếm 1 phần bằng nhau */
+            min-width: 200px; /* Chiều rộng tối thiểu để không bị bóp nghẹt */
         }
 
         .footer-section h3 {
-            margin-bottom: 1rem;
-            color: #4ecdc4;
+            margin-bottom: 1.5rem;
+            color: #ff7675;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* Gạch chân nhỏ dưới tiêu đề footer cho đẹp */
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 30px;
+            height: 2px;
+            background: #ff7675;
         }
 
         .footer-section ul {
             list-style: none;
+            padding: 0;
         }
 
         .footer-section ul li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
         }
 
         .footer-section ul li a {
-            color: #bdc3c7;
+            color: #b2bec3;
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            display: inline-block;
         }
 
         .footer-section ul li a:hover {
-            color: #4ecdc4;
+            color: #ff7675;
+            transform: translateX(5px); /* Di chuyển nhẹ sang phải khi hover */
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            color: #b2bec3;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff7675;
+            transform: translateY(-3px);
         }
 
         .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #636e72;
+            color: #636e72;
             text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #34495e;
-            color: #bdc3c7;
+            font-size: 0.9rem;
         }
 
-        /* Responsive Design */
+        /* Responsive */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero p {
-                font-size: 1.2rem;
-            }
-            
-            .cta-buttons {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-content { padding: 1.5rem; width: 90%; }
+
+            /* Trên mobile thì footer tự động xếp dọc lại cho dễ đọc */
+            .footer-content {
                 flex-direction: column;
-                align-items: center;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .features-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 40px;
             }
         }
-        .featured-section{margin-top:100px;margin-bottom:60px;}
-        .featured-title{text-align:center;font-size:2rem;margin-bottom:30px;color:#4ecdc4;}
-        .featured-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
-        .featured-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.05);text-decoration:none;color:inherit;transition:.3s;}
-        .featured-item:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,.1);}
-        .featured-img img{width:100%;height:250px;object-fit:cover;}
-        .featured-info{padding:15px;}
-        .featured-info h3{font-size:1.1rem;margin:0 0 8px 0;}
-        .featured-info .price{color:#e74c3c;font-weight:600;}
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav class="container">
-            
-            <div class="logo">
-                <a href="homepage.jsp" style="text-decoration: none; color: inherit;">
-                    <i class="fas fa-gift"></i> Thiệp và Hoa
-                </a>
-            </div>
-            <%
-    String email = (String) session.getAttribute("email");
-    Object roleObj = session.getAttribute("role");
-    int role = (roleObj != null) ? (int) roleObj : 0; // Default to 0 (regular user) if not logged in
-%>
-<ul class="nav-links">
-                <% if(email != null && role == 1){ %>
-                <li><a href="admin_dashboard.jsp"><i class="fas fa-cogs"></i> Quản lý</a></li>
+<header>
+    <nav class="container">
+        <div class="logo">
+            <a href="homepage.jsp" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-heart" style="color: #ff6b6b;"></i> Thiệp & Hoa
+            </a>
+        </div>
+        <%
+            String email = (String) session.getAttribute("email");
+            Object roleObj = session.getAttribute("role");
+            int role = (roleObj != null) ? (int) roleObj : 0;
+        %>
+        <ul class="nav-links">
+            <% if(email != null && role == 1){ %>
+            <li><a href="admin_dashboard.jsp"><i class="fas fa-cogs"></i> Quản lý</a></li>
             <% } %>
-            <li><a href="ProductServlet?action=card"><i class="fas fa-envelope"></i> Thiệp</a></li>
-                <li><a href="ProductServlet?action=flower"><i class="fas fa-seedling"></i> Hoa</a></li>
-                <% if(email == null){ %>
-                <li><a href="login.jsp"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a></li>
+            <li><a href="ProductServlet?action=card"><i class="far fa-envelope"></i> Thiệp</a></li>
+            <li><a href="ProductServlet?action=flower"><i class="fas fa-fan"></i> Hoa</a></li>
+            <% if(email == null){ %>
+            <li><a href="login.jsp"><i class="fas fa-user-circle"></i> Đăng nhập</a></li>
             <% }else{ %>
-                <li><a href="LogoutServlet"><i class="fas fa-sign-out-alt"></i> Đăng xuất (<%= email %>)</a></li>
+            <li><a href="LogoutServlet"><i class="fas fa-sign-out-alt"></i> Thoát</a></li>
             <% } %>
-                <li><a href="cart.jsp"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a></li>
-            </ul>
-        </nav>
-    </header>
-        <% if (request.getParameter("message") != null) { %>
-    <script>
-        alert("Thêm vào giỏ hàng thành công!");
-    </script>
+            <li><a href="cart.jsp"><i class="fas fa-shopping-bag"></i> Giỏ hàng</a></li>
+        </ul>
+    </nav>
+</header>
+
+<% if (request.getParameter("message") != null) { %>
+<script>alert("Thêm vào giỏ hàng thành công!");</script>
 <% } %>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+<section id="home" class="hero">
     <div class="container">
-        <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1>Cùng lan tỏa sự tích cực</h1>
-            <p>Beautiful E-Cards & Fresh Flowers Delivered with Love</p>
+            <h1>Gửi Trọn Yêu Thương</h1>
+            <p>Những đóa hoa tươi thắm và tấm thiệp ý nghĩa cho người đặc biệt.</p>
             <div class="cta-buttons">
                 <a href="ProductServlet?action=card" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Tìm thiệp 
+                    <i class="fas fa-envelope-open-text"></i> Chọn Thiệp
                 </a>
                 <a href="ProductServlet?action=flower" class="btn btn-secondary">
-                    <i class="fas fa-seedling"></i> Tìm hoa
+                    <i class="fas fa-leaf"></i> Chọn Hoa
                 </a>
             </div>
         </div>
     </div>
 </section>
 
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container">
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h3>Đa dạng thiết kế</h3>
-                    <p>Phù hợp cho nhiều dịp lễ khác nhau.</p>
+<section class="features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-paint-brush"></i>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-shipping-fast"></i>
-                    </div>
-                    <h3>Giao hàng tiết kiệm</h3>
-                    <p>Tiết kiệm chi phí, đảm bảo đúng giờ.</p>
+                <h3>Thiết Kế Tinh Tế</h3>
+                <p>Mỗi tấm thiệp là một tác phẩm nghệ thuật, phù hợp mọi dịp lễ.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>Sản phẩm chất lượng</h3>
-                    <p>Những bông hoa luôn được chăm sóc ở trạng thái tốt nhất.</p>
+                <h3>Giao Hàng Nhanh</h3>
+                <p>Cam kết đúng giờ để khoảnh khắc bất ngờ luôn trọn vẹn.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sun"></i>
                 </div>
+                <h3>Hoa Tươi Mỗi Ngày</h3>
+                <p>Nhập mới mỗi sáng sớm, giữ độ tươi lâu nhất.</p>
             </div>
         </div>
-    </section>
-
-    <!-- Products Section -->
-    <%@ page import="model.bo.ProductBo" %>
-    <%@ page import="java.util.List" %>
-    <%
-    // Lấy 3 sản phẩm đầu tiên từ database
-    ProductBo productBo = new ProductBo();
-    List<Product> products = productBo.getAllProducts();
-    
-    // Giới hạn chỉ lấy tối đa 3 sản phẩm
-    int displayCount = Math.min(products.size(), 3);
-    %>
-    <section id="products" class="products">
-        <div class="container">
-            <h2 class="section-title">Sản phẩm nổi bật</h2>
-            <div class="products-grid">
-                <%  
-                    if (products != null && !products.isEmpty()) {  
-                        for (int i = 0; i < displayCount; i++) {
-                            Product product = products.get(i);
-                %>  
-            <div class="product-card">  
-                <div class="product-image">  
-                    <img src="<%= product.getImageUrl() %>" alt="<%= product.getName() %>" style="width:100%; height:100%; object-fit:cover;">  
-                </div>  
-                <div class="product-content">  
-                    <h3><%= product.getName() %></h3>  
-                    <p><%= product.getDescription() %></p>  
-                    <div class="product-price"><%= String.format("%,d", product.getPrice().intValue()) %> VNĐ</div>  
-                    <a href="ProductServlet?action=view&id=<%= product.getId() %>" class="btn btn-primary">Xem chi tiết</a>  
-                </div>  
-            </div>  
-<%  
-                        }  
-                    } else {  
-%>  
-        <p>Hiện chưa có sản phẩm nào.</p>  
-<%  
-                    }  
-%>  
-
-            </div>
-        </div>
-    </section>
-
-
+    </div>
 </section>
 
-<!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    
-                    <h3>Thiệp và Hoa</h3>
-                    <p>Công nghệ Web Hè 2025.</p>
+<%@ page import="model.bo.ProductBo" %>
+<%@ page import="java.util.List" %>
+<%
+    ProductBo productBo = new ProductBo();
+    List<Product> products = productBo.getAllProducts();
+    int displayCount = (products != null) ? Math.min(products.size(), 3) : 0;
+%>
+<section id="products" class="products">
+    <div class="container">
+        <h2 class="section-title">Bộ Sưu Tập Nổi Bật</h2>
+        <div class="products-grid">
+            <%
+                if (products != null && !products.isEmpty()) {
+                    for (int i = 0; i < displayCount; i++) {
+                        Product product = products.get(i);
+            %>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="<%= product.getImageUrl() %>" alt="<%= product.getName() %>" style="width:100%; height:100%; object-fit:cover;">
                 </div>
-                <div class="footer-section">
-                    <h3>Đường dẫn nhanh</h3>
-                    <ul>
-                        <li><a href="#ecards">E-Card Gallery</a></li>
-                        <li><a href="#flowers">Flower Catalog</a></li>
-                        <li><a href="#delivery">Delivery Info</a></li>
-                        <li><a href="#custom">Custom Orders</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Chăm sóc khách hàng</h3>
-                    <ul>
-                        <li><a href="#faq">FAQ</a></li>
-                        <li><a href="#support">Support</a></li>
-                        <li><a href="#returns">Returns</a></li>
-                        <li><a href="#tracking">Order Tracking</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Liên hệ với chúng tôi</h3>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    </ul>
+                <div class="product-content">
+                    <h3><%= product.getName() %></h3>
+                    <p><%= product.getDescription() %></p>
+                    <div class="product-price"><%= String.format("%,d", product.getPrice().intValue()) %>đ</div>
+                    <a href="ProductServlet?action=view&id=<%= product.getId() %>" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 25px;">Xem ngay</a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Thiệp và Hoa | Đại học Bách khoa Đà Nẵng</p>
+            <%
+                }
+            } else {
+            %>
+            <p style="text-align: center; width: 100%; grid-column: 1/-1;">Đang cập nhật sản phẩm...</p>
+            <%
+                }
+            %>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Về Chúng Tôi</h3>
+                <p style="color: #b2bec3; font-size: 0.95rem; max-width: 250px;">
+                    Nơi cảm xúc thăng hoa qua từng cánh hoa và nét bút. Gửi trao yêu thương là sứ mệnh của chúng tôi.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Khám Phá</h3>
+                <ul>
+                    <li><a href="#">Bộ sưu tập Thiệp</a></li>
+                    <li><a href="#">Các loại Hoa</a></li>
+                    <li><a href="#">Quà tặng kèm</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Hỗ Trợ</h3>
+                <ul>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Theo dõi đơn hàng</a></li>
+                    <li><a href="#">Liên hệ tư vấn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Kết Nối</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
             </div>
         </div>
-    </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+        <div class="footer-bottom">
+            <p>&copy; 2025 Thiệp và Hoa | Thiết kế bởi Đại học Bách khoa Đà Nẵng</p>
+        </div>
+    </div>
+</footer>
 
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+<script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
             }
         });
+    });
 
-        // Add some interactive animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe all cards for animation
-        document.querySelectorAll('.feature-card, .product-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'all 0.6s ease';
-            observer.observe(card);
-        });
-    </script>
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.style.background = 'rgba(255, 255, 255, 0.98)';
+            header.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+        } else {
+            header.style.background = 'rgba(255, 255, 255, 0.9)';
+            header.style.boxShadow = '0 4px 20px rgba(255, 107, 107, 0.1)';
+        }
+    });
+</script>
 </body>
 </html>

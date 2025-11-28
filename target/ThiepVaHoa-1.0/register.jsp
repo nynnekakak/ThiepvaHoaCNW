@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<% 
+<%
     // Set response content type and encoding
     response.setContentType("text/html; charset=UTF-8");
     response.setCharacterEncoding("UTF-8");
@@ -19,27 +19,21 @@
             padding: 0;
             box-sizing: border-box;
         }
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
+
+        /* --- 1. SETUP BACKGROUND GIỐNG LOGIN --- */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background: #993333; /* Màu đỏ mận đồng bộ */
             min-height: 100vh;
-            display: block;
+            display: flex; /* Dùng flex để căn giữa form theo chiều dọc */
+            align-items: center;
+            justify-content: center;
             position: relative;
             overflow-x: hidden;
-            overflow-y: auto;
             padding: 2rem 0;
         }
 
+        /* Lớp phủ nhiễu hạt (Grain texture) */
         body::before {
             content: '';
             position: absolute;
@@ -49,8 +43,77 @@
             bottom: 0;
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
             pointer-events: none;
+            z-index: -1;
+            /* Cho background dính chặt khi scroll */
+            background-attachment: fixed;
+            height: 100%;
         }
 
+        /* --- 2. CSS CHO TRANG TRÍ (HOA & THIỆP) --- */
+
+        /* Animation lắc lư cho cụm hoa */
+        @keyframes flowerSway {
+            0% { transform: rotate(-10deg); }
+            50% { transform: rotate(0deg); }
+            100% { transform: rotate(-10deg); }
+        }
+
+        /* Animation trôi cho thiệp */
+        @keyframes letterFloat {
+            0%, 100% { transform: translateY(0) rotate(10deg); }
+            50% { transform: translateY(-15px) rotate(12deg); }
+        }
+
+        .decoration-container {
+            position: fixed; /* Dùng fixed để nó đứng yên khi cuộn form dài */
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            max-height: 90vh;
+            width: auto;
+        }
+
+        .deco-left {
+            left: 2%;
+            justify-content: flex-start;
+        }
+
+        .deco-right {
+            right: 2%;
+            justify-content: flex-end;
+        }
+
+        .deco-img {
+            max-height: 90vh; /* Giới hạn chiều cao */
+            width: 350px;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
+            opacity: 0.95;
+            transform-origin: bottom center; /* Tâm xoay ở gốc */
+        }
+
+        /* Áp dụng animation */
+        .deco-left .deco-img {
+            animation: flowerSway 6s ease-in-out infinite;
+        }
+
+        .deco-right .deco-img {
+            animation: letterFloat 7s ease-in-out infinite;
+        }
+
+        /* Ẩn trang trí trên màn hình nhỏ (Tablet/Mobile) */
+        @media (max-width: 1200px) {
+            .decoration-container {
+                display: none;
+            }
+        }
+
+
+        /* --- 3. CONTAINER FORM --- */
         .register-container {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
@@ -70,58 +133,11 @@
             margin-bottom: 2rem;
         }
 
-        .logo {
-            font-size: 2.5rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: #ff6b6b;
-            transform: translateY(-2px);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
         .register-title {
             font-size: 1.8rem;
             color: #333;
             margin-bottom: 0.5rem;
             font-weight: 600;
-        }
-
-        .register-subtitle {
-            color: #666;
-            font-size: 1rem;
         }
 
         .form-row {
@@ -213,14 +229,10 @@
             font-weight: 500;
         }
 
-        .terms-privacy a:hover {
-            color: #45b7d1;
-        }
-
         .register-btn {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background: #993333; /* Đồng bộ màu nút */
             color: white;
             border: none;
             border-radius: 15px;
@@ -252,73 +264,11 @@
             box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
         }
 
-        .divider {
-            text-align: center;
-            margin: 2rem 0;
-            position: relative;
-            color: #666;
-        }
-
-        .divider::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: #e1e5e9;
-        }
-
-        .divider span {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 0 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .social-login {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .social-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #e1e5e9;
-            border-radius: 12px;
-            background: white;
-            color: #333;
-            text-decoration: none;
-            text-align: center;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .social-btn:hover {
-            border-color: #4ecdc4;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .social-btn.facebook:hover {
-            border-color: #1877f2;
-            color: #1877f2;
-        }
-
-        .social-btn.google:hover {
-            border-color: #db4437;
-            color: #db4437;
-        }
-
         .login-link {
             text-align: center;
             color: #666;
             font-size: 0.95rem;
+            margin-top: 1.5rem;
         }
 
         .login-link a {
@@ -332,260 +282,229 @@
             color: #45b7d1;
         }
 
-        .floating-shapes {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .shape {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .shape:nth-child(1) {
-            width: 80px;
-            height: 80px;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .shape:nth-child(2) {
-            width: 60px;
-            height: 60px;
-            top: 60%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-
-        .shape:nth-child(3) {
-            width: 40px;
-            height: 40px;
-            top: 80%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
-
         @media (max-width: 600px) {
             .register-container {
                 margin: 1rem;
                 padding: 2rem;
             }
-            
             .form-row {
                 grid-template-columns: 1fr;
-            }
-            
-            .social-login {
-                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
+
+<div class="decoration-container deco-left">
+    <svg class="deco-img" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+        <path d="M150,500 Q140,300 150,200" stroke="#2d3436" stroke-width="4" fill="none"/>
+
+        <g transform="translate(150, 150) rotate(-10)">
+            <path d="M0,50 Q-10,100 0,200" stroke="#2d3436" stroke-width="3" fill="none"/>
+            <path d="M0,150 Q-40,140 -50,110 Q-30,170 0,170" fill="#4CAF50"/>
+            <g fill="#f1c40f">
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(30)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(150)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(210)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(270)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(300)"/>
+                <ellipse cx="0" cy="-40" rx="10" ry="30" transform="rotate(330)"/>
+            </g>
+            <circle r="25" fill="#634208"/>
+        </g>
+
+        <g transform="translate(80, 280) rotate(-20)">
+            <path d="M0,0 Q20,50 70,80" stroke="#2d3436" stroke-width="3" fill="none"/>
+            <path d="M40,40 Q20,30 10,50 Q30,60 40,40" fill="#2ecc71"/>
+            <circle r="25" fill="#e17055"/> <circle cx="-5" cy="-5" r="20" fill="#d63031"/> <ellipse cx="0" cy="-5" rx="15" ry="10" fill="#ff7675"/> <path d="M-5,-5 Q10,-15 5,5 Q-10,15 -5,-5" fill="none" stroke="#a00000" stroke-width="1"/>
+        </g>
+
+        <g transform="translate(220, 320) rotate(15)">
+            <path d="M0,0 Q-30,50 -70,80" stroke="#2d3436" stroke-width="3" fill="none"/>
+            <g fill="#fff" stroke="#eee">
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(0)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(45)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(90)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(135)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(180)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(225)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(270)"/>
+                <ellipse cy="-20" rx="5" ry="15" transform="rotate(315)"/>
+            </g>
+            <circle r="10" fill="#fdcb6e"/>
+        </g>
+    </svg>
+</div>
+
+<div class="decoration-container deco-right">
+    <svg class="deco-img" width="300" height="400" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(10deg);">
+        <rect x="55" y="55" width="140" height="100" rx="5" fill="rgba(0,0,0,0.1)"/>
+        <rect x="50" y="50" width="140" height="100" rx="5" fill="#fff" stroke="#ddd" stroke-width="1"/>
+        <path d="M50,50 L120,110 L190,50" fill="#f8f9fa" stroke="#e1e5e9" stroke-width="2"/>
+
+        <circle cx="120" cy="100" r="15" fill="#ff6b6b" opacity="0.2"/>
+        <path d="M120,105 L115,98 A5,5 0 0,1 125,98 Z" fill="#ff6b6b" transform="translate(0, -2)"/>
+
+        <line x1="70" y1="120" x2="170" y2="120" stroke="#eee" stroke-width="2"/>
+        <line x1="70" y1="130" x2="150" y2="130" stroke="#eee" stroke-width="2"/>
+
+        <g transform="translate(180, 140) scale(0.4)">
+            <circle cx="0" cy="0" r="20" fill="#54a0ff"/>
+            <circle cx="0" cy="0" r="10" fill="#fff"/>
+        </g>
+    </svg>
+</div>
+
+<div class="register-container">
+    <div class="register-header">
+        <h1 class="register-title">Đăng ký</h1>
     </div>
 
-    <div class="register-container">
-        <div class="register-header">
-            <h1 class="register-title">Đăng ký</h1>
-        </div>
-
-        <%-- Display error message if any --%>
-        <% String error = (String) request.getAttribute("error"); 
-           if (error != null) { %>
-            <div class="error-message" style="color: red; margin-bottom: 1rem; text-align: center;">
-                <%= error %>
-            </div>
-        <% } %>
-        
-        <form action="userServlet" method="post" accept-charset="UTF-8" enctype="application/x-www-form-urlencoded;charset=UTF-8">
-            <input type="hidden" name="action" value="register">
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="firstName">Họ</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-user input-icon"></i>
-                        <input type="text" id="firstName" name="firstName" placeholder="Nhập họ" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="lastName">Tên đệm và tên</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-user input-icon"></i>
-                        <input type="text" id="lastName" name="lastName" placeholder="Nhập tên đệm và tên" required>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="email">Email</label>
-                <div class="input-wrapper">
-                    <i class="fas fa-envelope input-icon"></i>
-                    <input type="email" id="email" name="email" placeholder="Nhập email" required>
-                </div>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="phone">Số điện thoại</label>
-                <div class="input-wrapper">
-                    <i class="fas fa-phone input-icon"></i>
-                    <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
-                </div>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="address">Địa chỉ</label>
-                <div class="input-wrapper">
-                    <i class="fas fa-map-marker-alt input-icon"></i>
-                    <input type="text" id="address" name="address" placeholder="Nhập địa chỉ" required>
-                </div>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="password">Mật khẩu</label>
-                <div class="input-wrapper">
-                    <i class="fas fa-lock input-icon"></i>
-                    <input type="password" id="password" name="password" placeholder="Tạo mật khẩu" required>
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword('password')"></i>
-                </div>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="confirmPassword">Xác nhận mật khẩu</label>
-                <div class="input-wrapper">
-                    <i class="fas fa-lock input-icon"></i>
-                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" required>
-                    <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmPassword')"></i>
-                </div>
-            </div>
-
-            <div class="terms-privacy">
-                <input type="checkbox" id="terms" name="terms" required>
-                <label for="terms">
-                    Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a>
-                </label>
-            </div>
-
-            <button type="submit" class="register-btn">
-                <i class="fas fa-user-plus"></i> Đăng ký
-            </button>
-        </form>
-
-        <div class="login-link">
-            Đã có tài khoản? <a href="login.jsp">Đăng nhập ngay</a>
-        </div>
+    <%-- Display error message if any --%>
+    <% String error = (String) request.getAttribute("error");
+        if (error != null) { %>
+    <div class="error-message" style="color: #f44336; background: #ffebee; padding: 10px; border-radius: 4px; margin-bottom: 20px; text-align: center;">
+        <%= error %>
     </div>
+    <% } %>
 
-    <script>
-        // Add some interactive effects
-        document.querySelectorAll('input').forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.style.transform = 'scale(1.02)';
-            });
-            
-            input.addEventListener('blur', function() {
-                this.parentElement.style.transform = 'scale(1)';
-            });
+    <form action="userServlet" method="post" accept-charset="UTF-8" enctype="application/x-www-form-urlencoded">
+        <input type="hidden" name="action" value="register">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="firstName">Họ</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="firstName" name="firstName" placeholder="Nhập họ" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Tên đệm và tên</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="lastName" name="lastName" placeholder="Nhập tên đệm và tên" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="email">Email</label>
+            <div class="input-wrapper">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="email" name="email" placeholder="Nhập email" required>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="phone">Số điện thoại</label>
+            <div class="input-wrapper">
+                <i class="fas fa-phone input-icon"></i>
+                <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="address">Địa chỉ</label>
+            <div class="input-wrapper">
+                <i class="fas fa-map-marker-alt input-icon"></i>
+                <input type="text" id="address" name="address" placeholder="Nhập địa chỉ" required>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="password">Mật khẩu</label>
+            <div class="input-wrapper">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="password" name="password" placeholder="Tạo mật khẩu" required>
+                <i class="fas fa-eye password-toggle" onclick="togglePassword('password')"></i>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <div class="input-wrapper">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+                <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmPassword')"></i>
+            </div>
+        </div>
+
+        <div class="terms-privacy">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">
+                Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a>
+            </label>
+        </div>
+
+        <button type="submit" class="register-btn">
+            <i class="fas fa-user-plus"></i> Đăng ký
+        </button>
+    </form>
+
+    <div class="login-link">
+        Đã có tài khoản? <a href="login.jsp">Đăng nhập ngay</a>
+    </div>
+</div>
+
+<script>
+    // Interactive effects for inputs
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
         });
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    });
 
-        // Toggle password visibility
-        function togglePassword(inputId) {
-            const input = document.getElementById(inputId);
-            const icon = input.nextElementSibling;
-            
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
+    // Toggle password visibility
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const icon = input.nextElementSibling;
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
         }
+    }
 
-        // Form validation
-        document.querySelector('form').addEventListener('submit', function(event) {
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const terms = document.getElementById('terms').checked;
-            
-            // Check if passwords match
-            if (password !== confirmPassword) {
-                event.preventDefault();
-                alert('Mật khẩu xác nhận không khớp!');
-                return false;
-            }
-            
-            // Check password strength (at least 8 characters, 1 number, 1 letter)
-            const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
-            if (!passwordRegex.test(password)) {
-                event.preventDefault();
-                alert('Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ và số');
-                return false;
-            }
-            
-            // Check email format
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                event.preventDefault();
-                alert('Vui lòng nhập địa chỉ email hợp lệ');
-                return false;
-            }
-            
-            // Check phone number format (10-11 digits)
-            const phoneRegex = /^\d{10,11}$/;
-            if (!phoneRegex.test(phone)) {
-                event.preventDefault();
-                alert('Số điện thoại phải có 10-11 chữ số');
-                return false;
-            }
-            
-            // Check if terms are accepted
-            if (!terms) {
-                event.preventDefault();
-                alert('Vui lòng đồng ý với Điều khoản sử dụng và Chính sách bảo mật');
-                return false;
-            }
-            
-            return true;
-        });
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(event) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const terms = document.getElementById('terms').checked;
 
-        // Add floating animation to shapes
-        const shapes = document.querySelectorAll('.shape');
-        shapes.forEach((shape, index) => {
-            const size = Math.random() * 150 + 50;
-            const duration = Math.random() * 20 + 20;
-            const delay = Math.random() * -20;
-            const posX = Math.random() * 100;
-            const posY = Math.random() * 100;
-            
-            shape.style.width = `${size}px`;
-            shape.style.height = `${size}px`;
-            shape.style.left = `${posX}%`;
-            shape.style.top = `${posY}%`;
-            shape.style.animation = `float ${duration}s ease-in-out infinite`;
-            shape.style.animationDelay = `${delay}s`;
-        });
-    </script>
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            alert('Mật khẩu xác nhận không khớp!');
+            return false;
+        }
+        // Simple validation example
+        if (password.length < 6) {
+            event.preventDefault();
+            alert('Mật khẩu phải có ít nhất 6 ký tự');
+            return false;
+        }
+        if (!terms) {
+            event.preventDefault();
+            alert('Vui lòng đồng ý với Điều khoản sử dụng');
+            return false;
+        }
+        return true;
+    });
+</script>
 </body>
-</html> 
+</html>
